@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.FinanzasPro" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0F1714</item>
+        <item name="android:statusBarColor">#0F1714</item>
+        <item name="android:navigationBarColor">#0F1714</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
