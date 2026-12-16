@@ -16,9 +16,9 @@ class SettingsStore(context: Context) {
 
     var hideAmounts by mutableStateOf(prefs.getBoolean("hide", false))
         private set
-    var blockScreenshots by mutableStateOf(prefs.getBoolean("secure", false))
+    var screenshotsBlocked by mutableStateOf(prefs.getBoolean("secure", false))
         private set
-    var biometric by mutableStateOf(prefs.getBoolean("bio", false))
+    var biometricOn by mutableStateOf(prefs.getBoolean("bio", false))
         private set
     var lockTimeoutSec by mutableStateOf(prefs.getInt("timeout", 30))
         private set
@@ -43,12 +43,12 @@ class SettingsStore(context: Context) {
     }
 
     fun setBlockScreenshots(v: Boolean) {
-        blockScreenshots = v
+        screenshotsBlocked = v
         prefs.edit().putBoolean("secure", v).apply()
     }
 
     fun setBiometric(v: Boolean) {
-        biometric = v
+        biometricOn = v
         prefs.edit().putBoolean("bio", v).apply()
     }
 
@@ -78,7 +78,7 @@ class SettingsStore(context: Context) {
     fun clearPin() {
         prefs.edit().remove("pin_salt").remove("pin_hash").remove("pin_len").putBoolean("bio", false).apply()
         pinEnabled = false
-        biometric = false
+        biometricOn = false
     }
 
     private fun hash(pin: String, salt: ByteArray): ByteArray {

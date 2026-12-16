@@ -45,8 +45,8 @@ class MainActivity : FragmentActivity() {
         setContent {
             FinTheme {
                 CompositionLocalProvider(LocalHideAmounts provides settings.hideAmounts) {
-                    LaunchedEffect(settings.blockScreenshots) {
-                        if (settings.blockScreenshots) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    LaunchedEffect(settings.screenshotsBlocked) {
+                        if (settings.screenshotsBlocked) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                         else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     }
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

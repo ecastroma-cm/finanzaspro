@@ -255,7 +255,7 @@ fun SecurityScreen(settings: SettingsStore, biometricAvailable: Boolean, onBack:
         }
         if (settings.pinEnabled) {
             SectionCard {
-                SwitchRow("Desbloquear con huella o rostro", settings.biometric && biometricAvailable, enabled = biometricAvailable) { settings.setBiometric(it) }
+                SwitchRow("Desbloquear con huella o rostro", settings.biometricOn && biometricAvailable, enabled = biometricAvailable) { settings.setBiometric(it) }
                 if (!biometricAvailable) Text("Este teléfono no tiene biometría configurada.", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 Picker("Bloquear tras", listOf(0, 30, 60, 300), settings.lockTimeoutSec, { if (it == 0) "Inmediato" else if (it < 60) "$it segundos" else "${it / 60} min" }) { settings.setLockTimeout(it) }
@@ -263,7 +263,7 @@ fun SecurityScreen(settings: SettingsStore, biometricAvailable: Boolean, onBack:
         }
         SectionCard {
             SwitchRow("Ocultar valores en pantalla", settings.hideAmounts) { settings.setHide(it) }
-            SwitchRow("Bloquear capturas de pantalla", settings.blockScreenshots) { settings.setBlockScreenshots(it) }
+            SwitchRow("Bloquear capturas de pantalla", settings.screenshotsBlocked) { settings.setBlockScreenshots(it) }
         }
         Text("FinanzasPro no solicita permiso de internet: tus datos nunca salen del teléfono salvo que tú exportes una copia.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -395,7 +395,7 @@ fun LockScreen(settings: SettingsStore, biometricAvailable: Boolean, onBiometric
     var wrong by remember { mutableStateOf(false) }
     val len = settings.pinLength
 
-    LaunchedEffect(Unit) { if (settings.biometric && biometricAvailable) onBiometric() }
+    LaunchedEffect(Unit) { if (settings.biometricOn && biometricAvailable) onBiometric() }
 
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text("🔒", fontSize = 44.sp)
@@ -414,7 +414,7 @@ fun LockScreen(settings: SettingsStore, biometricAvailable: Boolean, onBiometric
         Spacer(Modifier.height(8.dp))
         Text(if (wrong) "PIN incorrecto" else " ", color = Fin.expense)
         Spacer(Modifier.height(12.dp))
-        val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf(if (biometricAvailable && settings.biometric) "👆" else "", "0", "⌫"))
+        val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf(if (biometricAvailable && settings.biometricOn) "👆" else "", "0", "⌫"))
         rows.forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 row.forEach { key ->
